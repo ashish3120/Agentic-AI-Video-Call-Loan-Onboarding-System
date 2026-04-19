@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-dotenv
+motor
+pymongo
+groq
+mediapipe
+opencv-python-headless
+httpx
+numpy
+pydantic
+python-multipart
