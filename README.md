@@ -1,109 +1,180 @@
-# 🏦 Agentic AI Video Call Loan Onboarding System
+# 🏦 Agentic AI Video Call–Based Loan Onboarding System
 
-An AI-powered loan onboarding system that conducts video interviews, verifies identity in real-time, and delivers instant loan decisions.
+[![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
+[![Groq](https://img.shields.io/badge/Groq-f59e0b?style=for-the-badge)](https://groq.com/)
+[![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
 
-## 🚀 Features
+> **Video-Based Digital Loan Origination & Risk Assessment System** — A secure, compliant, and intelligent platform that onboards customers in real-time, captures consent, reduces fraud, and generates instant loan offers via a live AI-powered video call.
 
-- **AI Voice Interview** – Vapi AI assistant conducts natural conversation
-- **Real-time Face Detection** – MediaPipe-powered face verification  
-- **Location Verification** – GPS vs IP location matching
-- **LLM Data Extraction** – Groq-powered structured data extraction from transcripts
-- **Risk Scoring Engine** – Multi-signal weighted risk assessment
-- **Instant Loan Offers** – Dynamic tier-based loan decisions
-- **MongoDB Logging** – Full session persistence
+---
 
-## 📁 Project Structure
+## 📖 1. Problem Statement
 
+Traditional digital loan journeys face challenges such as **high drop-offs**, **fraud risks**, **incomplete data capture**, and **limited contextual understanding**. Manual KYC processes add operational overhead, while purely form-based applications lack real-time verification and intent validation.
+
+This system addresses these by providing:
+- **Real-time digital onboarding** via a secure link (SMS, WhatsApp, Email).
+- **Accurate capture** of eligibility signals and verbal consent.
+- **Fraud mitigation** through geo-location cross-checks and computer vision.
+- **Instant, personalized offers** using a RAG-grounded LLM intelligence layer.
+
+---
+
+## ✨ 2. Key Features
+
+| Category | Feature | Description |
+|----------|---------|-------------|
+| 🎙️ **Interaction** | **AI Voice Interview** | Vapi-powered assistant conducts natural conversations, capturing intent and sentiment. |
+| 👁️ **Identity** | **Computer Vision** | Real-time face detection and age estimation validatated against policy thresholds. |
+| 📍 **Compliance** | **Location Verification** | Cross-checks Browser GPS vs. IP-derived location (IPInfo) using Haversine distance. |
+| 📝 **Voice to Data** | **STT & Extraction** | Converts speech to text and uses Groq LLM to extract salary, job, and loan purpose. |
+| ✅ **Consent** | **Auditable Consent** | Captures explicit verbal consent during the call, creating a timestamped audit trail. |
+| 📚 **Intelligence** | **RAG-Grounded Policy** | Retrieval-Augmented Generation retrieves specific company policy rules for the LLM to follow. |
+| 📊 **Risk Engine** | **Weighted Scoring** | Composite risk score (50% Salary, 30% Identity, 20% Location) to determine eligibility. |
+| ⚡ **Offering** | **Instant Generation** | Dynamic generation of Loan Amount, Tenure, Interest Rates, and EMI structures. |
+| 💾 **Audit** | **Central Repository** | Stores transcripts, video recordings, geo-data, and decisions in MongoDB Atlas. |
+
+---
+
+## 🏗️ 3. System Architecture
+
+### High-Level Flow
+```mermaid
+graph TD
+    A[Customer Campaign Link] -->|Initiates Call| B[Frontend React App]
+    B -->|Live Video/Audio| C[Vapi AI Assistant]
+    C -->|STT Transcript| D[Groq LLM Intelligence Layer]
+    B -->|GPS/IP Data| E[Location Module]
+    B -->|Frames| F[Vision Module]
+    G[(Vector DB - Policy RAG)] -->|Rules Retrieval| D
+    D -->|Extracted Data + Persona| H[Risk Scoring Engine]
+    E -->|Mismatch Flags| H
+    F -->|Age/Identity Flags| H
+    H -->|Decision| I[Loan Offer Generation]
+    I -->|Persistence| J[(MongoDB Audit Repo)]
+    I -->|Results| B
 ```
-├── backend/
-│   ├── main.py              # FastAPI application & routes
-│   ├── db.py                # MongoDB connection & operations
-│   ├── llm_extractor.py     # Groq LLM transcript extraction
-│   ├── vision_module.py     # MediaPipe face detection
-│   ├── location_module.py   # GPS vs IP location comparison
-│   ├── risk_engine.py       # Risk scoring & loan offer logic
-│   └── requirements.txt     # Python dependencies
-│
-├── frontend/
-│   ├── src/
-│   │   ├── App.jsx           # Main app with Vapi integration
-│   │   ├── index.css         # Design system & styles
-│   │   └── components/
-│   │       ├── VideoCallPanel.jsx
-│   │       ├── TranscriptPanel.jsx
-│   │       └── RiskPanel.jsx
-│   └── package.json
-│
-└── .env                     # Environment variables
-```
 
-## 🛠️ Setup & Run
+### Detailed Components
+- **Frontend (React 19 + Vite):** Handles media streams, GPS collection, and real-time UI updates (Risk Score Ring, Live Transcript).
+- **Backend (FastAPI):** Orchestrates the evaluation pipeline via asynchronous Python services.
+- **RAG Layer (LangChain):** Sources company-specific policy rules from a vector database to ground the LLM's classification logic.
+- **Vision Layer (OpenCV):** Performs face detection and age verification across multiple captured frames.
+- **Audit Layer (MongoDB Atlas):** Ensures regulatory compliance through centralized logging of all session data.
+
+---
+
+## 🛠️ 4. Tech Stack
+
+- **Core Frameworks:** FastAPI (Backend), React 19 (Frontend).
+- **Inference & LLM:** Groq Cloud (LLaMA 3.3 70B), Vapi AI (Voice/STT).
+- **Data & Intelligence:** RAG (Retrieval-Augmented Generation), LangChain, MongoDB Atlas.
+- **Vision & Geo:** OpenCV (Face/Age), IPInfo (Geolocation), browser Geolocation API.
+- **Utilities:** Motor (Async Mongo), httpx (Async HTTP), Pydantic (Data Validation).
+
+---
+
+## 🚀 5. Getting Started
 
 ### Prerequisites
 - Python 3.10+
 - Node.js 18+
-- MongoDB Atlas account
+- API Keys: Vapi, Groq, IPInfo, MongoDB Atlas.
 
-### 1. Clone & Configure
-
-```bash
-git clone <repo-url>
-cd Agentic-AI-Video-Call-Loan-Onboarding-System
+### 1. Configuration
+Create a `.env` file in the root directory:
+```env
+VAPI_ASSISTANT_ID=...
+VAPI_PUBLIC_KEY=...
+GROQ_API_KEY=...
+MONGODB_URI=...
+IPINFO_API_KEY=...
 ```
 
-Create `.env` in root with:
-```
-VAPI_ASSISTANT_ID=your_assistant_id
-GROQ_API_KEY=your_groq_key
-MONGODB_URI=your_mongodb_uri
-IPINFO_API_KEY=your_ipinfo_key
-```
-
-### 2. Backend
-
+### 2. Backend Setup
 ```bash
 cd backend
 python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # Mac/Linux
+source venv/bin/activate # or venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 ```
 
-### 3. Frontend
-
+### 3. Frontend Setup
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open **http://localhost:5173** and click "Start Loan Application".
+---
 
-## 🔄 How It Works
+## 📊 6. Risk & Policy Evaluation
 
-1. User starts the video call
-2. Vapi AI assistant asks financial questions one-by-one
-3. Camera captures frames for face detection (MediaPipe)
-4. Browser collects GPS coordinates
-5. When call ends, transcript is sent to Groq LLM for extraction
-6. Backend compares GPS with IP location
-7. Risk engine calculates weighted score
-8. Loan offer generated based on salary tier
-9. Everything saved to MongoDB
+### Risk Score Calculation
+The system computes a **Composite Risk Score (0-100)**:
+- **Salary Score (50%):** Proportional to monthly income (Cap at ₹1L/mo).
+- **Identity Score (30%):** 1.0 if face is detected and age is within threshold.
+- **Location Score (20%):** 1.0 if GPS matches IP (within 100km), else 0.5.
 
-## 📊 Risk Score Formula
+### RAG-Based Intelligence
+Unlike hard-coded logic, our LLM interprets conversational context against a **Vector Database** of policy rules.
+- **Example:** If the policy says "No loans for part-time teachers", the RAG retrieves this rule, and the LLM identifies the "Teacher" persona from the transcript to flag the risk.
 
-```
-salary_score    = min(salary / 100000, 1)
-identity_score  = 1 if face_detected else 0
-location_score  = 1 if location_match else 0.5
+---
 
-risk_score = 0.5 × salary_score + 0.3 × identity_score + 0.2 × location_score
-final      = risk_score × 100
-```
+## 📑 7. Data Formats
 
-## 🧪 Test Scenario
+### Input
+- **Live Streams:** Video (Webcam), Audio (Mic).
+- **Geo-data:** Lat/Lon coordinates, IP Address.
+- **Bureau/Policy:** Internal performance data, RAG policy rulebooks.
 
-**Input:** salary 45000, teacher, education loan, consent yes  
-**Expected:** Risk score ~65-75, Loan offer ~₹200,000
+### Intermediate
+- STT Transcripts (JSON), Age estimation scores (0-1), LLM risk classification (Risk Band, Persona).
+
+### Output
+- **Personalized Offer:** Amount, Tenure, Rate, EMI.
+- **Audit Log:** Fully traceable session metadata and consent trail.
+
+---
+
+## 🏁 8. Judging Criteria Alignment
+
+| Criteria | Implementation |
+|----------|----------------|
+| **End-to-End Digitisation** | Fully paperless, automated from link click to offer generation without human friction. |
+| **Accuracy & Compliance** | STT-based verbal consent and GPS/IP cross-verification ensure regulatory alignment. |
+| **Risk Mitigation** | Multi-signal fraud detection (location mismatch, age inconsistency, multi-face detect). |
+| **Intelligence** | Use of RAG grounds LLM insights in deterministic company policy, normalizing unstructured inputs. |
+| **Scalability** | Async FastAPI architecture designed for high concurrency and low-latency decisioning. |
+
+---
+
+## 🔮 9. Upcoming Roadmap
+
+### Phase 1: Security & Quality (Immediate)
+- JWT Authentication & OAuth 2.0 integration.
+- Rate limiting and strict Pydantic input validation.
+- Extensive test coverage with `pytest` and CI/CD pipelines.
+
+### Phase 2: Advanced Verification (Short-term)
+- **ID OCR:** Aadhaar/PAN upload with OCR extraction and live face matching.
+- **Liveness Detection:** Anti-spoofing via blink and movement challenges.
+- **Dynamic Pricing:** Real-time interest rate calculation based on RAG risk tiers.
+
+### Phase 3: Enterprise Scale (Long-term)
+- **Admin Dashboard:** Full analytics panel for loan officers to review flagged sessions.
+- **Multi-tenant RAG:** Seamlessly plug-in different bank policy sets.
+- **Behavioral Analysis:** Voice stress and micro-expression analysis.
+
+---
+
+## 📜 10. License & Author
+- **Author:** Ashish (ashish3120)
+- **License:** MIT
+
+---
+<p align="center">Built with ❤️ for the Digital Loan Origination Hackathon.</p>
